@@ -12,7 +12,7 @@ import pandas as pd
 
 DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "randevular.json")
 TARIH_FORMATI = "%d.%m.%Y"
-# Her randevu 1 saat sürer; son randevu 19:00'da başlar, 20:00'de biter.
+
 SAATLER = [f"{s:02d}:00" for s in range(9, 20)]
 
 AKTIF, TAMAMLANDI, IPTAL = "Aktif", "Tamamlandı", "İptal"
@@ -25,15 +25,15 @@ class Randevu:
     """Tüm randevu türleri için temel sınıf."""
 
     HIZMET = "Genel Hizmet"
-    UCRET = 500.0     # müşteriden alınan ücret (TL)
-    MALIYET = 200.0   # kompleksin hizmet başına maliyeti (TL)
+    UCRET = 500.0   
+    MALIYET = 200.0   
 
     def __init__(self, randevu_id, musteri, tarih, saat, durum=AKTIF,
                  ucret=None, maliyet=None):
         self.randevu_id = randevu_id
         self.musteri = musteri
-        self.tarih = tarih      # "GG.AA.YYYY"
-        self.saat = saat        # "SS:00"
+        self.tarih = tarih     
+        self.saat = saat       
         self.durum = durum
         self.ucret = self.UCRET if ucret is None else float(ucret)
         self.maliyet = self.MALIYET if maliyet is None else float(maliyet)
@@ -109,7 +109,7 @@ class HamamRandevusu(Randevu):
     MALIYET = 280.0
 
 
-# Menüdeki sıra -> sınıf
+
 HIZMET_SINIFLARI = [MasajRandevusu, CiltBakimiRandevusu, SaunaRandevusu,
                     PilatesRandevusu, HamamRandevusu]
 RANDEVU_TURLERI = {s.__name__: s for s in HIZMET_SINIFLARI}
@@ -196,7 +196,7 @@ def hizmet_sec():
             pass
         print(f"Lütfen 1 ile {len(HIZMET_SINIFLARI)} arasında bir sayı girin.")
 
-# Ayni tarih ve saatte AKTIF randevu varsa True doner (iptal/tamamlananlar sayilmaz)
+
 def cakisma_var_mi(randevular, tarih, saat):
     """Aynı gün ve saatte AKTİF bir randevu var mı?"""
     return any(r.aktif_mi() and r.tarih == tarih and r.saat == saat
@@ -285,7 +285,7 @@ def randevu_tamamla(randevular):
         kaydet(randevular)
         print("Randevu tamamlandı olarak işaretlendi:", r)
 
-# Tamamlanan randevulardan toplam gelir, kar ve kar yuzdesini hesaplar (NumPy)
+
 def gelir_kar_hesapla(randevular):
     tamamlananlar = [r for r in randevular if r.durum == TAMAMLANDI]
     if not tamamlananlar:
