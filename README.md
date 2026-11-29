@@ -55,3 +55,5 @@ python ornek_veri_olustur.py
 - `ornek_veri_olustur.py` — 21 örnek kayıt üretir
 - `randevular.json` — randevu kayıtları
 - `requirements.txt` — gerekli kütüphaneler
+ ## Gelistirici
+Elif Sena Temel- İleri Yazılım Teknikleri Ödevi
