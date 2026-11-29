@@ -285,7 +285,7 @@ def randevu_tamamla(randevular):
         kaydet(randevular)
         print("Randevu tamamlandı olarak işaretlendi:", r)
 
-
+# Tamamlanan randevulardan toplam gelir, kar ve kar yuzdesini hesaplar (NumPy)
 def gelir_kar_hesapla(randevular):
     tamamlananlar = [r for r in randevular if r.durum == TAMAMLANDI]
     if not tamamlananlar:
