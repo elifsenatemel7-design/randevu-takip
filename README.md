@@ -56,7 +56,10 @@ python ornek_veri_olustur.py
 - `randevular.json` — randevu kayıtları
 - `requirements.txt` — gerekli kütüphaneler
  ## Gelistirici
+ 
 Elif Sena Temel - İleri Yazılım Teknikleri Ödevi
-##  Ornek Kullanim
+
+## Ornek Kullanim
+
 Programi baslattiktan sonra menuden 1-6 arasi bir islem secin.
 Randevular randevular.json dosyasina otomatik kaydedilir.
