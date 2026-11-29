@@ -196,7 +196,7 @@ def hizmet_sec():
             pass
         print(f"Lütfen 1 ile {len(HIZMET_SINIFLARI)} arasında bir sayı girin.")
 
-
+# Ayni tarih ve saatte AKTIF randevu varsa True doner (iptal/tamamlananlar sayilmaz)
 def cakisma_var_mi(randevular, tarih, saat):
     """Aynı gün ve saatte AKTİF bir randevu var mı?"""
     return any(r.aktif_mi() and r.tarih == tarih and r.saat == saat
