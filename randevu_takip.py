@@ -255,3 +255,118 @@ def randevu_ara(randevular):
         return
     for r in bulunanlar:
         print(r)
+
+
+def _aktif_secimi_yap(randevular, islem):
+    aktifler = [r for r in randevular if r.aktif_mi()]
+    if not aktifler:
+        print("İşlem yapılabilecek aktif randevu yok.")
+        return None
+    for r in aktifler:
+        print(r)
+    secilen = id_ile_bul(aktifler, input(f"{islem} edilecek randevu ID: ").strip())
+    if secilen is None:
+        print("Geçersiz ID veya randevu aktif değil.")
+    return secilen
+
+
+def randevu_iptal_et(randevular):
+    r = _aktif_secimi_yap(randevular, "İptal")
+    if r:
+        r.iptal_et()
+        kaydet(randevular)
+        print("Randevu iptal edildi:", r)
+
+
+def randevu_tamamla(randevular):
+    r = _aktif_secimi_yap(randevular, "Tamamlanan")
+    if r:
+        r.tamamla()
+        kaydet(randevular)
+        print("Randevu tamamlandı olarak işaretlendi:", r)
+
+
+def gelir_kar_hesapla(randevular):
+    tamamlananlar = [r for r in randevular if r.durum == TAMAMLANDI]
+    if not tamamlananlar:
+        print("Henüz tamamlanan hizmet yok.")
+        return
+    ucretler = np.array([r.ucret for r in tamamlananlar])
+    maliyetler = np.array([r.maliyet for r in tamamlananlar])
+
+    gelir = ucretler.sum()
+    kar = gelir - maliyetler.sum()
+    kar_yuzdesi = kar / gelir * 100
+
+    print(f"\nTamamlanan hizmet sayısı : {len(tamamlananlar)}")
+    print(f"Toplam gelir             : {gelir:,.2f} TL")
+    print(f"Toplam kâr               : {kar:,.2f} TL")
+    print(f"Kâr yüzdesi              : %{kar_yuzdesi:.2f}")
+    print(f"Ortalama hizmet ücreti   : {np.mean(ucretler):,.2f} TL  (NumPy)")
+
+    hizmet_raporu(tamamlananlar)
+
+
+def hizmet_raporu(tamamlananlar):
+    """Pandas ile hizmet türüne göre özet tablo."""
+    df = pd.DataFrame({
+        "Hizmet": [r.hizmet for r in tamamlananlar],
+        "Ücret": [r.ucret for r in tamamlananlar],
+        "Kâr": [r.kar for r in tamamlananlar],
+    })
+    ozet = df.groupby("Hizmet").agg(
+        Tamamlanan=("Ücret", "count"),
+        Gelir=("Ücret", "sum"),
+        Kâr=("Kâr", "sum"),
+    )
+    ozet["Kâr %"] = (ozet["Kâr"] / ozet["Gelir"] * 100).round(2)
+    print("\nHizmet türüne göre rapor (Pandas):")
+    print(ozet.sort_values("Gelir", ascending=False).to_string())
+
+
+# ----------------------------------------------------------------------
+# MENÜ
+# ----------------------------------------------------------------------
+MENU = """
+===== RANDEVU TAKİP SİSTEMİ =====
+1. Randevu Ekle
+2. Randevuları Listele
+3. Randevu Ara
+4. Randevu İptal Et
+5. Randevu Tamamla
+6. Gelir / Kâr Hesapla
+0. Çıkış
+"""
+
+
+def main():
+    randevular = yukle()
+    islemler = {
+        "1": randevu_ekle,
+        "2": randevulari_listele,
+        "3": randevu_ara,
+        "4": randevu_iptal_et,
+        "5": randevu_tamamla,
+        "6": gelir_kar_hesapla,
+    }
+    while True:
+        try:
+            print(MENU)
+            secim = input("Seçiminiz: ").strip()
+            if secim == "0":
+                print("Görüşmek üzere!")
+                break
+            islem = islemler.get(secim)
+            if islem is None:
+                print("Geçersiz seçim, lütfen 0-6 arasında bir sayı girin.")
+                continue
+            islem(randevular)
+        except (KeyboardInterrupt, EOFError):
+            print("\nÇıkılıyor...")
+            break
+        except Exception as hata:  # program beklenmedik hatada kapanmasın
+            print(f"Beklenmeyen bir hata oluştu: {hata}")
+
+
+if __name__ == "__main__":
+    main()
