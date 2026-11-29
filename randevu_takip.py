@@ -113,3 +113,37 @@ class HamamRandevusu(Randevu):
 HIZMET_SINIFLARI = [MasajRandevusu, CiltBakimiRandevusu, SaunaRandevusu,
                     PilatesRandevusu, HamamRandevusu]
 RANDEVU_TURLERI = {s.__name__: s for s in HIZMET_SINIFLARI}
+
+
+# ----------------------------------------------------------------------
+# YARDIMCI FONKSİYONLAR
+# ----------------------------------------------------------------------
+def tr_kucuk(metin):
+    """Türkçe harflere duyarlı küçük harfe çevirme (İ/I sorunu için)."""
+    return metin.replace("İ", "i").replace("I", "ı").lower()
+
+
+def yukle():
+    """JSON dosyasından randevuları okur. Dosya yoksa/bozuksa boş liste döner."""
+    if not os.path.exists(DOSYA):
+        return []
+    try:
+        with open(DOSYA, "r", encoding="utf-8") as f:
+            return [Randevu.from_dict(v) for v in json.load(f)]
+    except (json.JSONDecodeError, KeyError, TypeError, OSError) as hata:
+        print(f"UYARI: Kayıt dosyası okunamadı ({hata}). Boş liste ile başlanıyor.")
+        return []
+
+
+def kaydet(randevular):
+    """Randevuları JSON dosyasına yazar."""
+    try:
+        with open(DOSYA, "w", encoding="utf-8") as f:
+            json.dump([r.to_dict() for r in randevular], f,
+                      ensure_ascii=False, indent=2)
+    except OSError as hata:
+        print(f"UYARI: Dosyaya kaydedilemedi: {hata}")
+
+
+def sonraki_id(randevular):
+    return max((r.randevu_id for r in randevular), default=0) + 1

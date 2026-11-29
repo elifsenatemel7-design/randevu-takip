@@ -1,0 +1,233 @@
+[
+  {
+    "id": 1,
+    "tur": "MasajRandevusu",
+    "musteri": "Ayşe Yılmaz",
+    "tarih": "02.11.2026",
+    "saat": "10:00",
+    "hizmet": "Masaj",
+    "ucret": 800.0,
+    "maliyet": 300.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 2,
+    "tur": "CiltBakimiRandevusu",
+    "musteri": "Mehmet Kaya",
+    "tarih": "02.11.2026",
+    "saat": "11:00",
+    "hizmet": "Cilt Bakımı",
+    "ucret": 1200.0,
+    "maliyet": 500.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 3,
+    "tur": "PilatesRandevusu",
+    "musteri": "Elif Demir",
+    "tarih": "03.11.2026",
+    "saat": "14:00",
+    "hizmet": "Pilates",
+    "ucret": 600.0,
+    "maliyet": 250.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 4,
+    "tur": "SaunaRandevusu",
+    "musteri": "Can Şahin",
+    "tarih": "04.11.2026",
+    "saat": "09:00",
+    "hizmet": "Sauna",
+    "ucret": 400.0,
+    "maliyet": 100.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 5,
+    "tur": "HamamRandevusu",
+    "musteri": "Zeynep Arslan",
+    "tarih": "05.11.2026",
+    "saat": "16:00",
+    "hizmet": "Hamam",
+    "ucret": 700.0,
+    "maliyet": 280.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 6,
+    "tur": "MasajRandevusu",
+    "musteri": "Burak Çelik",
+    "tarih": "06.11.2026",
+    "saat": "12:00",
+    "hizmet": "Masaj",
+    "ucret": 800.0,
+    "maliyet": 300.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 7,
+    "tur": "PilatesRandevusu",
+    "musteri": "Selin Koç",
+    "tarih": "09.11.2026",
+    "saat": "15:00",
+    "hizmet": "Pilates",
+    "ucret": 600.0,
+    "maliyet": 250.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 8,
+    "tur": "CiltBakimiRandevusu",
+    "musteri": "Emre Aydın",
+    "tarih": "10.11.2026",
+    "saat": "10:00",
+    "hizmet": "Cilt Bakımı",
+    "ucret": 1200.0,
+    "maliyet": 500.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 9,
+    "tur": "SaunaRandevusu",
+    "musteri": "Deniz Öztürk",
+    "tarih": "11.11.2026",
+    "saat": "17:00",
+    "hizmet": "Sauna",
+    "ucret": 400.0,
+    "maliyet": 100.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 10,
+    "tur": "HamamRandevusu",
+    "musteri": "Gamze Polat",
+    "tarih": "12.11.2026",
+    "saat": "13:00",
+    "hizmet": "Hamam",
+    "ucret": 700.0,
+    "maliyet": 280.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 11,
+    "tur": "MasajRandevusu",
+    "musteri": "Oğuz Kurt",
+    "tarih": "13.11.2026",
+    "saat": "11:00",
+    "hizmet": "Masaj",
+    "ucret": 800.0,
+    "maliyet": 300.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 12,
+    "tur": "PilatesRandevusu",
+    "musteri": "Hande Yıldız",
+    "tarih": "16.11.2026",
+    "saat": "18:00",
+    "hizmet": "Pilates",
+    "ucret": 600.0,
+    "maliyet": 250.0,
+    "durum": "İptal"
+  },
+  {
+    "id": 13,
+    "tur": "SaunaRandevusu",
+    "musteri": "Kerem Aksoy",
+    "tarih": "17.11.2026",
+    "saat": "09:00",
+    "hizmet": "Sauna",
+    "ucret": 400.0,
+    "maliyet": 100.0,
+    "durum": "İptal"
+  },
+  {
+    "id": 14,
+    "tur": "CiltBakimiRandevusu",
+    "musteri": "Pınar Erdem",
+    "tarih": "18.11.2026",
+    "saat": "14:00",
+    "hizmet": "Cilt Bakımı",
+    "ucret": 1200.0,
+    "maliyet": 500.0,
+    "durum": "İptal"
+  },
+  {
+    "id": 15,
+    "tur": "MasajRandevusu",
+    "musteri": "Murat Tan",
+    "tarih": "19.11.2026",
+    "saat": "16:00",
+    "hizmet": "Masaj",
+    "ucret": 800.0,
+    "maliyet": 300.0,
+    "durum": "Tamamlandı"
+  },
+  {
+    "id": 16,
+    "tur": "MasajRandevusu",
+    "musteri": "Ceren Bulut",
+    "tarih": "01.12.2026",
+    "saat": "10:00",
+    "hizmet": "Masaj",
+    "ucret": 800.0,
+    "maliyet": 300.0,
+    "durum": "Aktif"
+  },
+  {
+    "id": 17,
+    "tur": "PilatesRandevusu",
+    "musteri": "Tolga Güneş",
+    "tarih": "02.12.2026",
+    "saat": "11:00",
+    "hizmet": "Pilates",
+    "ucret": 600.0,
+    "maliyet": 250.0,
+    "durum": "Aktif"
+  },
+  {
+    "id": 18,
+    "tur": "HamamRandevusu",
+    "musteri": "İrem Acar",
+    "tarih": "03.12.2026",
+    "saat": "15:00",
+    "hizmet": "Hamam",
+    "ucret": 700.0,
+    "maliyet": 280.0,
+    "durum": "Aktif"
+  },
+  {
+    "id": 19,
+    "tur": "CiltBakimiRandevusu",
+    "musteri": "Barış Özkan",
+    "tarih": "07.12.2026",
+    "saat": "12:00",
+    "hizmet": "Cilt Bakımı",
+    "ucret": 1200.0,
+    "maliyet": 500.0,
+    "durum": "Aktif"
+  },
+  {
+    "id": 20,
+    "tur": "SaunaRandevusu",
+    "musteri": "Nehir Çakır",
+    "tarih": "10.12.2026",
+    "saat": "17:00",
+    "hizmet": "Sauna",
+    "ucret": 400.0,
+    "maliyet": 100.0,
+    "durum": "Aktif"
+  },
+  {
+    "id": 21,
+    "tur": "MasajRandevusu",
+    "musteri": "Yusuf Doğan",
+    "tarih": "10.12.2026",
+    "saat": "18:00",
+    "hizmet": "Masaj",
+    "ucret": 800.0,
+    "maliyet": 300.0,
+    "durum": "Aktif"
+  }
+]
